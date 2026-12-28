@@ -1,0 +1,12 @@
+name = "halfPlaneCounterexamples"
+defaultTargets = ["Matroid"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+# Matroid/Main.lean contains the theorems and prints the axioms
+[[lean_lib]]
+name = "Matroid"
+globs = ["Matroid.+"]

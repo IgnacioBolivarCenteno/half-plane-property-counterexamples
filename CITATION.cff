@@ -1,0 +1,72 @@
+cff-version: 1.2.0
+message: "If you use a result, please cite the note and this repository."
+title: "Counterexamples to the Rayleigh property for bicircular matroids and to the half-plane property for positroids of rank three"
+authors:
+  - family-names: "Bolívar Centeno"
+    given-names: "Ignacio"
+date-released: 2026-12-28
+license:
+  - CC-BY-4.0
+  - Apache-2.0
+references:
+  - type: article
+    title: "Transversal matroids and the half plane property"
+    authors:
+      - family-names: "Tewari"
+        given-names: "Ayush Kumar"
+    year: 2024
+    url: "https://arxiv.org/abs/2402.06302"
+  - type: article
+    title: "The multivariate Tutte polynomial (alias Potts model) for graphs and matroids"
+    authors:
+      - family-names: "Sokal"
+        given-names: "Alan D."
+    year: 2005
+    url: "https://arxiv.org/abs/math/0503607"
+  - type: article
+    title: "Highly symmetric matroids, the strong Rayleigh property, and sums of squares"
+    authors:
+      - family-names: "Gao"
+        given-names: "Wenbo"
+      - family-names: "Wagner"
+        given-names: "David G."
+    year: 2014
+    url: "https://arxiv.org/abs/1411.7735"
+  - type: unpublished
+    title: "More on the half-plane property for matroids"
+    authors:
+      - family-names: "Sokal"
+        given-names: "Alan D."
+    year: 2005
+    notes: "Unpublished manuscript, cited with the author's permission"
+  - type: article
+    title: "Rook matroids and log-concavity of P-Eulerian polynomials"
+    authors:
+      - family-names: "Alexandersson"
+        given-names: "Per"
+      - family-names: "Jal"
+        given-names: "Aryaman"
+    year: 2024
+    url: "https://arxiv.org/abs/2410.00127"
+  - type: article
+    title: "Homogeneous multivariate polynomials with the half-plane property"
+    authors:
+      - family-names: "Choe"
+        given-names: "Young-Bin"
+      - family-names: "Oxley"
+        given-names: "James G."
+      - family-names: "Sokal"
+        given-names: "Alan D."
+      - family-names: "Wagner"
+        given-names: "David G."
+    year: 2004
+    url: "https://arxiv.org/abs/math/0202034"
+  - type: article
+    title: "Rayleigh matroids"
+    authors:
+      - family-names: "Choe"
+        given-names: "Youngbin"
+      - family-names: "Wagner"
+        given-names: "David G."
+    year: 2006
+    url: "https://arxiv.org/abs/math/0307096"

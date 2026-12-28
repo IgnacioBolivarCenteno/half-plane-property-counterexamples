@@ -1,0 +1,257 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{microtype}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<->cmbx10}{}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}[1][Proof]{\par\smallskip\noindent\textit{#1.}\ }{\hfill$\square$\par\medskip}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\setlist{itemsep=2pt,topsep=3pt}
+\AtBeginDocument{\abovedisplayskip=6pt plus 2pt minus 3pt \belowdisplayskip=6pt plus 2pt minus 3pt \abovedisplayshortskip=3pt plus 2pt \belowdisplayshortskip=5pt plus 2pt minus 2pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\prog}[1]{\texttt{#1}}
+\newcommand{\Ze}{Z_e}
+\newcommand{\Zf}{Z_f}
+\newcommand{\Zef}{Z_{ef}}
+\title{\vspace{-1.6cm}Counterexamples to the Rayleigh property for bicircular matroids\\ and to the half-plane property for positroids of rank three}
+\author{Ignacio Bol\'ivar Centeno}
+\date{2026-12-28}
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+A.~K.~Tewari asked whether all bicircular matroids are Rayleigh, whether they have the half-plane property, and whether all positroids of rank three have the half-plane property. The three answers are no. We give bicircular matroids with 13 and 14 elements in which two elements are positively correlated in a uniformly random basis, a formula for a whole family, and an example that comes from a simple graph with 24 edges. We know of no earlier answer for bicircular matroids. We also give positroids of rank three without the half-plane property, one with 17 elements, eight on a line and nine free, and one with 13 elements, which we have not found elsewhere. The first of the two is not new as a matroid without the property: exactly when $m$ points on a line and $n$ free points have it was determined by Sokal in an unpublished manuscript of 2005 and by Gao and Wagner in 2014; we found the same criterion later, by the same method, and observe that it answers the question on positroids. That some positroids lack the property was shown in rank six by Alexandersson and Jal. The matroid with 17 elements is a lattice path matroid, so it contradicts a theorem in Tewari's paper. Tewari informed us that Alexandersson and Jal had already pointed out that the theorem fails, and that a corrected version is planned; we describe the step of the proof that fails. The two main examples are also verified in Lean.
+\end{abstract}
+
+\section{The questions and the answers}\label{sec:intro}
+\paragraph{Definitions.} Let $M$ be a matroid on a finite set $E$. Its \emph{basis generating polynomial} is $P_M=\sum_B\prod_{i\in B}x_i$, where $B$ runs over the bases. It is homogeneous. $M$ is \emph{Rayleigh} if
+\begin{equation}\label{eq:rayleigh}
+\partial_iP_M\;\partial_jP_M\ \ge\ \partial_i\partial_jP_M\;P_M\qquad\text{at every point with all }x_k>0,\text{ for all }i,j\in E,
+\end{equation}
+and \emph{strongly Rayleigh} if this holds at every real point. $M$ has the \emph{half-plane property} if $P_M$ has no zero at which all variables have positive imaginary part. (As $P_M$ is homogeneous, every other open half-plane with $0$ on its boundary gives the same property.) If all weights $x_k$ are $1$, \eqref{eq:rayleigh} says that $\Prob(i,j\in B)\le\Prob(i\in B)\,\Prob(j\in B)$ for $i\ne j$ and a uniformly random basis $B$.
+
+Let $G=(V,E)$ be a finite graph; loops and parallel edges are allowed, a loop is a cycle of length 1 and two parallel edges form a cycle of length 2. In the \emph{bicircular matroid} $B(G)$ a set $I\subseteq E$ is independent if every component of $(V,I)$ contains at most one cycle. A \emph{positroid} of rank $k$ is the matroid of the columns of a real $k\times n$ matrix whose maximal minors are all nonnegative.
+
+\paragraph{The questions.} Tewari \cite[Problem 32]{Tewari} asks to verify whether the class of bicircular matroids is Rayleigh and whether these matroids also satisfy the half-plane property, and \cite[Problem 35]{Tewari} whether all positroids of rank three, and all positroids, satisfy the half-plane property. An earlier paper \cite[Problem 32]{TewariP} asks whether positroids are strongly Rayleigh; Marcott \cite[Section 4]{Marcott} had noted in 2016 that this was unknown.
+
+\paragraph{The answers.} For $m\ge1$ let $G_m$ be the graph with the vertices $0,1,2,3,4$, $m$ parallel edges between $i$ and $i+1$ for $i=0,1,2,3$, a loop $e$ at $2$ and one edge $f$ between $0$ and $4$ (Figure \ref{fig:graphs}). It has $4m+2$ edges, and $B(G_m)$ has rank 5.
+
+\begin{theorem}\label{thm:bic}
+{\rm(a)} Let $N,N_e,N_f,N_{ef}$ be the numbers of bases of $B(G_m)$ that contain neither $e$ nor $f$, only $e$, only $f$, and both. Then
+\begin{align*}
+N&=m^3(m-1)(3m-1),&N_e&=\tfrac14m^2(3m-1)^2,&N_f&=\tfrac12m^2(15m^2-14m+1),&N_{ef}&=2m^2(3m-1),
+\end{align*}
+\[N_eN_f-N\,N_{ef}=\tfrac18\,m^4(3m-1)^2(1+2m-m^2).\]
+So for every $m\ge3$ the matroid $B(G_m)$ is not Rayleigh and does not have the half-plane property. For $m=3$ it has $14$ elements, and the four numbers are $432,144,423,144$.
+
+{\rm(b)} Both properties also fail for the bicircular matroid of the graph with $13$ edges that is obtained from $G_3$ by deleting one of the three edges between $0$ and $1$, and for that of a simple graph with $15$ vertices and $24$ edges (Figure \ref{fig:graphs}).
+\end{theorem}
+
+\begin{theorem}\label{thm:pos}
+{\rm(a)} The matroid of the columns $(1,t,\max(0,t-8)^2)$, $t=1,\dots,17$, is a positroid of rank three. It has neither the half-plane property nor the strong Rayleigh property. It is also a lattice path matroid, hence transversal.
+
+{\rm(b)} More generally, let $L_{m;n}$ be the matroid of rank three that consists of $m\ge3$ points on a line and $n\ge1$ free points: the only dependent sets of three elements are those on the line. All these matroids are positroids. The matroid $L_{m;n}$ has the half-plane property if and only if $(m-4)(n-5)\le12$ (Sokal \cite{SokalM}; Gao and Wagner \cite[Theorem 3]{GW}).
+
+{\rm(c)} There is a positroid of rank three with $13$ elements, also transversal, that does not have the half-plane property.
+\end{theorem}
+
+The matroid in (a) is $L_{8;9}$. If a positroid lacks the half-plane property, so does its direct sum with a coloop, because $P_M$ is only multiplied by a variable; the direct sum is again a positroid (put the coloop last). So there are such positroids in every rank $\ge3$. In rank at most two every matroid has the half-plane property \cite[Corollary 5.5]{COSW}.
+
+\paragraph{What was known.}
+\begin{itemize}
+\item \emph{Rank three.} Choe, Oxley, Sokal and Wagner conjectured that all transversal matroids of rank three have the half-plane property \cite[Conjecture 13.16]{COSW}; \cite[Conjecture 34]{Tewari} repeats this as an open conjecture. Sokal announced in a survey of 2005 \cite[footnote 22]{Sokal} that the conjecture is false: the survey reports a class of transversal matroids of rank three that lack the property, to be published elsewhere, and gives no example. The announced paper did not appear. Sokal's unpublished manuscript \cite{SokalM} of 2005, cited with permission, proves the criterion in Theorem \ref{thm:pos}(b). The first public proof that we know of is by Gao and Wagner \cite[Theorem 3]{GW}, in a draft of 2014: they determine for every rank $r$ when a line with $\ell+2$ points and $a$ points in general position give a strongly Rayleigh matroid, and for $r=3$, $\ell=m-2$, $a=n$ their condition is $(m-4)(n-5)\le12$. They do not mention transversal matroids or positroids. Both use the method of our proof; we learned of both after it was written. So the criterion, and with it the failure of the half-plane property in Theorem \ref{thm:pos}(a), is not new. That the $L_{m;n}$ are positroids also follows from \cite{Tewari}, where it is noted after Conjecture 34 that they are lattice path matroids. What we add in rank three is the link to these questions, the explicit matrices, the example with 13 elements in Theorem \ref{thm:pos}(c), and the verification of $L_{8;9}$ in Lean.
+\item \emph{All positroids.} Alexandersson and Jal \cite[Theorem 4.3]{AJ} give a lattice path matroid of rank six with 12 elements without the half-plane property. Lattice path matroids are positroids, so this settled the question for all positroids, and with it Problem 32 of \cite{TewariP}, because the half-plane property and the strong Rayleigh property are equivalent (Br\"and\'en, quoted in \cite[Section 3]{Tewari}). They also report \cite[Remark 4.5]{AJ} that the thesis of Y.~Xu (2015) states the failure for a class of lattice path matroids without a counterexample. In higher rank a positroid need not even be Rayleigh: a page on Alexandersson's web site \cite{SF}, in its public repository since 2026-12-22, describes one of rank six with 12 elements and 700 bases, of which $170,120,240,170$ contain neither, only the first, only the second and both of two elements, and $170^2>120\cdot240$. We recomputed these numbers. This contradicts \cite[Theorem 1.1]{Marcott}; the page says where the argument there fails.
+\item \emph{Transversal matroids.} Choe and Wagner \cite[Proposition 5.9]{CW} give a transversal matroid of rank four with 12 elements that is not Rayleigh. Huh, Schr\"oter and Wang \cite[Section 1 and Definition 20]{HSW} correct the numbers in its proof and give more transversal matroids that are not Rayleigh. In the presentations given in these papers one element lies in all the sets, whereas bicircular matroids are the transversal matroids with a presentation in which no element lies in three sets (Matthews, quoted in \cite[Section 2]{Tewari}).
+\item For bicircular matroids we did not find an earlier answer (search of 2026-12-28). For positroids of rank three we found none that is stated as such; the answer follows from \cite{GW} or \cite{SokalM} and the remark in \cite{Tewari} quoted above. Semple and Welsh \cite{SW} study the inequality \eqref{eq:rayleigh} for the generating polynomials of the independent sets and of the spanning sets of a matroid; bicircular matroids do not occur there. If one of the two satisfies it at all positive points, then the matroid is Rayleigh \cite[Proposition 4.3]{SW}. So for the bicircular matroids of Theorem \ref{thm:bic} that are not Rayleigh it fails for both, at suitable positive weights.
+\end{itemize}
+
+\paragraph{What is not proved.} We do not know the smallest bicircular matroid that is not Rayleigh, nor the smallest positroid of rank three without the half-plane property; Theorem \ref{thm:pos}(b) shows only that 17 is the least size among the $L_{m;n}$. We do not classify the positroids of rank three with the property. In all our bicircular examples the two elements have no common vertex; we make no statement about pairs with a common vertex. The positroids above are Rayleigh, since every matroid of rank three is (Wagner \cite{Wagner}, quoted in \cite[Section 6]{Sokal}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.25,v/.style={circle,fill,inner sep=1.3pt},font=\small]
+\foreach \i in {0,...,4} \node[v,label={[label distance=1pt]below:$\i$}] (a\i) at (\i,0) {};
+\foreach \i/\j in {0/1,1/2,2/3,3/4} {\draw (a\i) to[bend left=28] (a\j) (a\i) to (a\j) (a\i) to[bend right=28] (a\j);}
+\draw (a2) .. controls (1.5,0.75) and (2.5,0.75) .. node[above] {$e$} (a2);
+\draw (a0) .. controls (0.3,1.55) and (3.7,1.55) .. node[above] {$f$} (a4);
+\begin{scope}[xshift=6cm]
+\foreach \i in {0,...,4} \node[v,label={[label distance=4pt]below:$\i$}] (b\i) at (\i,0) {};
+\foreach \i/\j in {0/1,1/2,2/3,3/4} {\draw (b\i) -- (b\j); \node[v] (p\i) at (\i+0.5,0.24) {}; \node[v] (q\i) at (\i+0.5,-0.24) {}; \draw (b\i) -- (p\i) -- (b\j) (b\i) -- (q\i) -- (b\j);}
+\node[v] (r) at (1.75,0.72) {}; \node[v] (s) at (2.25,0.72) {};
+\draw (b2) -- node[left,pos=0.75] {$e$} (r) -- (s) -- (b2);
+\draw (b0) .. controls (0.3,1.55) and (3.7,1.55) .. node[above] {$f$} (b4);
+\end{scope}
+\end{tikzpicture}
+\caption{The graph $G_3$ with 14 edges, and the simple graph with 15 vertices and 24 edges.}\label{fig:graphs}
+\end{figure}
+
+\section{Bicircular matroids}\label{sec:bic}
+Fix two elements $i\ne j$ and give the other variables fixed values. Then $P_M=A+Bx_i+Cx_j+Dx_ix_j$, and
+\begin{equation}\label{eq:abcd}
+\partial_iP_M\,\partial_jP_M-\partial_i\partial_jP_M\,P_M=(B+Dx_j)(C+Dx_i)-D\,(A+Bx_i+Cx_j+Dx_ix_j)=BC-AD .
+\end{equation}
+
+\begin{lemma}\label{lem:hpp}
+{\rm(\cite[Corollary 4.9]{CW})} A matroid with the half-plane property is Rayleigh.
+\end{lemma}
+\begin{proof}
+This is a short direct proof. Let \eqref{eq:rayleigh} fail for $i,j$ at a point with positive coordinates. Fix the coordinates other than $i,j$ there. Then $AD>BC$ by \eqref{eq:abcd}, with $A,B,C,D\ge0$, so $D>0$. The values
+\[x_j=-\frac BD+\mathrm i,\qquad x_i=-\frac{A+Cx_j}{B+Dx_j}=-\frac CD+\mathrm i\,\frac{AD-BC}{D^2}\]
+give a zero of $P_M$ at which $x_i,x_j$ have positive imaginary part and the other variables are positive real numbers. Multiply all variables by $1+\mathrm i\delta$ with a small $\delta>0$. As $P_M$ is homogeneous, this is again a zero, and now all imaginary parts are positive.
+\end{proof}
+
+\paragraph{Bases.} Let $G=(V,E)$ be connected with at least one cycle. Then the bases of $B(G)$ are the sets $B\subseteq E$ such that every component of $(V,B)$ contains exactly one cycle; we call them \emph{unicyclic} here. Indeed, let $B$ be independent, and let $T$ be a component of $(V,B)$ without a cycle. If $T$ does not contain all vertices, some edge of $G$ joins $T$ to another component; if it does, $B$ is a spanning tree and $G$ has a further edge. Adding this edge gives an independent set, so $B$ is not a basis. Conversely, a unicyclic $B$ has $|V|$ edges, and an independent set has at most $|V|$.
+
+\paragraph{The count.} Now let the four numbers of parallel edges in $G_m$ be arbitrary and give these edges arbitrary nonnegative weights. The edges $01$ form the class $a$, the edges $12$ the class $b$, the edges $23$ the class $c$ and the edges $34$ the class $d$. For a class $k$ let $s_k$ be the sum of its weights and $t_k$ the sum of the products of two different ones. Let $Z,\Ze,\Zf,\Zef$ be the total weight of the unicyclic sets with neither of $e,f$, only $e$, only $f$, and both; the weight of a set is the product of the weights of its edges, where $e$ and $f$ count as 1.
+
+\begin{proposition}\label{prop:count}
+In these terms
+\begin{align*}
+Z&=t_as_bs_cs_d+s_at_bs_cs_d+s_as_bt_cs_d+s_as_bs_ct_d+t_a(t_cs_d+s_ct_d)+(t_as_b+s_at_b)t_d,\\
+\Ze&=(s_as_b+t_a)(s_cs_d+t_d),\\
+\Zf&=s_as_bs_cs_d+\textstyle\sum_{k\ne l}t_k\prod_{h\ne k,l}s_h+t_at_c+t_bt_d,\\
+\Zef&=s_bs_cs_d+s_as_cs_d+s_as_bs_d+s_as_bs_c+t_as_d+s_at_d+t_ds_b+t_as_c,
+\end{align*}
+where $k,l$ run over the ordered pairs of different classes and $h$ over the two remaining ones. If all classes have the same $s$ and the same $t$, then
+\begin{gather*}
+Z=4st(s^2+t),\qquad \Ze=(s^2+t)^2,\qquad \Zf=s^4+12s^2t+2t^2,\qquad \Zef=4s(s^2+t),\\
+\Ze\Zf-Z\Zef=(s^2+t)^2\,(s^4-4s^2t+2t^2).
+\end{gather*}
+\end{proposition}
+\begin{proof}
+A unicyclic set contains at most two edges of a class, since three parallel edges contain more than one cycle. Call a class \emph{doubled} if two of its edges are used and \emph{cut} if none is. A doubled class is a cycle. The other cycles of the graph are the loop $e$ and the cycles of length 5 through $f$ with one edge of each class.
+
+\emph{Neither.} The components are intervals of the path $0,\dots,4$, and each contains exactly one doubled class. So each has at least two vertices, and the possible sizes are $5$; $2,3$; $3,2$. In an interval the classes that are not doubled contribute their $s$. This gives the four terms with three factors $s$; then $t_a(t_cs_d+s_ct_d)$ for a cut at $b$; then $(t_as_b+s_at_b)t_d$ for a cut at $c$.
+
+\emph{Only $e$.} The components are again intervals. The one that contains $2$ has the cycle $e$ and no doubled class; every other one has exactly one doubled class and so at least two vertices. To the left of $2$ either no class is cut ($s_as_b$), or $b$ is cut and $a$ is doubled ($t_a$); a cut at $a$ would isolate $0$. The right side is symmetric.
+
+\emph{Only $f$.} The components are arcs of the $5$-cycle formed by the classes and $f$. If no class is cut, the $5$-cycle is the only cycle and no class is doubled: $s_as_bs_cs_d$. Otherwise each arc contains exactly one doubled class, and $f$ is not doubled. One cut $l$ leaves one arc with $f$ and three classes, one of them, $k$, doubled: this is the sum over $k\ne l$. With two cuts the arcs have two and three vertices. The vertices $0$ and $4$ are in the same arc because $f$ is used; this arc needs a doubled class, so it is $\{4,0,1\}$ or $\{3,4,0\}$, and the terms are $t_at_c$ and $t_dt_b$. With three cuts some arc has only one vertex, which is impossible.
+
+\emph{Both.} The arc that contains $2$ has the cycle $e$, so it has no doubled class, and at least one class is cut. One cut gives the four products of three factors $s$. With more cuts, consider an arc without the vertex $2$. It contains exactly one doubled class, so it has at least two vertices. As $0$ and $4$ are in the same arc, an arc that contains neither of them nor $2$ is $\{1\}$ or $\{3\}$, which is impossible. So there are exactly two arcs, one that contains $2$ and one that contains $4$ and $0$. The second one is not $\{4,0\}$, which has no class that could be doubled. It is $\{3,4,0,1\}$, which gives $t_as_d+s_at_d$, or $\{3,4,0\}$ next to $\{1,2\}$, which gives $t_ds_b$, or $\{4,0,1\}$ next to $\{2,3\}$, which gives $t_as_c$.
+
+If all $s_k=s$ and $t_k=t$, the sums become $4s^3t+4st^2$, $(s^2+t)^2$, $s^4+12s^2t+2t^2$ and $4s^3+4st$. Finally $\Ze\Zf-Z\Zef=(s^2+t)^2\bigl(s^4+12s^2t+2t^2-16s^2t\bigr)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:bic}]
+(a) For $m$ edges of weight 1 we have $s=m$ and $t=\frac12m(m-1)$, so $s^2+t=\frac12m(3m-1)$ and $s^4-4s^2t+2t^2=\frac12m^2(1+2m-m^2)$. Proposition \ref{prop:count} gives the five formulas. For $m\ge3$ we have $1+2m-m^2<0$. By \eqref{eq:abcd} the inequality \eqref{eq:rayleigh} fails for $e,f$ when all weights are $1$, and Lemma \ref{lem:hpp} excludes the half-plane property.
+
+(b) \emph{13 edges.} Here $(s_a,t_a)=(2,1)$ and $(s_k,t_k)=(3,3)$ for $k=b,c,d$. The proposition gives
+\[Z=234,\quad\Ze=84,\quad\Zf=282,\quad\Zef=102,\qquad 84\cdot282-234\cdot102=-180.\]
+
+\emph{A simple graph.} In $G_3$ subdivide two of the three edges of each class by one additional vertex each, and replace the loop $e$ by a triangle with the vertex $2$ and two additional vertices; from now on $e$ is an edge of this triangle at $2$ (Figure \ref{fig:graphs}). The resulting graph has $5+8+2=15$ vertices and $16+4+3+1=24$ edges and is simple. Let $B$ be a unicyclic set in it.
+
+The additional vertex on a subdivided edge is not isolated, so $B$ contains both halves, which acts as an edge that is used, or exactly one, in 2 ways, which acts as an edge that is not used. So up to a factor 2 each subdivided edge acts like an edge of weight $\frac12$. The three edges of a class act like weights $1,\frac12,\frac12$, that is, $s=2$ and $t=\frac12+\frac12+\frac14=\frac54$.
+
+If $B$ contained at most one edge of the triangle, one of the two additional vertices would lie in a component without a cycle. So $B$ contains at least two of these edges. If it contains all three, the triangle acts like the loop, and it contains $e$. If it contains two, it acts like no loop; $e$ is among them in 2 of the 3 cases. So with $K=2^8=256$ the four weights are
+\[K\cdot(Z,\ 2Z+\Ze,\ \Zf,\ 2\Zf+\Zef)=(13440,\ 33936,\ 20256,\ 51264),\]
+where $Z,\Ze,\Zf,\Zef$ are taken at $s=2$, $t=\frac54$: $\frac{105}2,\frac{441}{16},\frac{633}8,42$. The difference is $K^2(\Ze\Zf-Z\Zef)=-1580544<0$. As before, Lemma \ref{lem:hpp} excludes the half-plane property.
+\end{proof}
+
+\paragraph{Remarks.} 1. \emph{Explicit numbers.} $B(G_3)$ has $1143$ bases, of which $288$ contain $e$, $567$ contain $f$ and $144$ contain both, and $144\cdot1143=164592>163296=288\cdot567$. So the inequality for the uniform measure on the bases fails, and $B(G_3)$ is not even balanced in the sense of \cite[Definition 10]{Tewari}. For the zero in Lemma \ref{lem:hpp} one may take $\delta=\frac1{48}$: the twelve parallel edges have the value $1+\frac{\mathrm i}{48}$, $f$ has $(-1+\mathrm i)(1+\frac{\mathrm i}{48})$ and $e$ has $(-\frac{47}{16}+\frac{\mathrm i}{16})(1+\frac{\mathrm i}{48})$, with imaginary parts $\frac1{48},\frac{47}{48},\frac1{768}$.
+
+2. \emph{No loops.} If in one of these graphs the loop $e$ is replaced by two parallel edges $e,e'$ from $2$ to an additional vertex, one of them must be used, and the four weights become $Z,\,Z+\Ze,\,\Zf,\,\Zf+\Zef$ with the same difference. Applied to the graph with 13 edges this gives a graph with 14 edges and no loop, with the numbers $234,318,282,384$.
+
+3. \emph{Size of the violation.} For $B(G_m)$ the ratio $N\,N_{ef}/(N_eN_f)=16m(m-1)/(15m^2-14m+1)$ is $\frac{48}{47}$ for $m=3$ and tends to $\frac{16}{15}$ as $m\to\infty$.
+
+\section{Positroids of rank three}\label{sec:pos}
+\begin{lemma}\label{lem:convex}
+Let $g:\R\to\R$ be convex and let $A$ be the matrix with the columns $(1,t,g(t))$, $t=1,\dots,n$. All $3\times3$ minors of $A$ are $\ge0$, and the minor of the columns $r<s<t$ is $0$ if and only if $g$ is affine on $[r,t]$.
+\end{lemma}
+\begin{proof}
+The minor is $(s-r)(g(t)-g(s))-(t-s)(g(s)-g(r))$, which is $(s-r)(t-s)$ times the difference of the slopes of $g$ on $[s,t]$ and on $[r,s]$. For convex $g$ the difference is $\ge0$, and it is $0$ only if $g$ is affine on $[r,t]$.
+\end{proof}
+
+So the matroid of the columns of $A$ is a positroid of rank three as soon as $n\ge3$ and $g$ is not affine on $[1,n]$.
+
+\begin{proof}[Proof of Theorem \ref{thm:pos}(a)]
+Take $g(t)=\max(0,t-8)^2$ and $n=17$. It is affine on $[r,t]$ if and only if $t\le8$. So the bases are the $680-56=624$ sets $\{b_1<b_2<b_3\}$ with $b_3\ge9$: the points $1,\dots,8$ are on a line, and there is no other dependence. These are the transversals of the intervals $[1,15],[2,16],[9,17]$, so this is a lattice path matroid in the sense of \cite[Definition 4]{Tewari}.
+
+Give the eight points on the line the value $s$ and the nine others the value $1$. The number of bases with $0,1,2$ points on the line is $\binom93$, $8\binom92$, $9\binom82$, so $P_M$ has the value
+\begin{equation}\label{eq:quadratic}
+84+288s+252s^2=12\,(21s^2+24s+7),\qquad 24^2-4\cdot21\cdot7=-12<0 .
+\end{equation}
+It vanishes at $s_0=\frac1{21}(-12+\mathrm i\sqrt3)$. Multiply all 17 variables by $1+\mathrm i\delta$ with $0<\delta<\frac{\sqrt3}{12}$. Since $P_M$ is homogeneous, it still vanishes. The variables off the line have the imaginary part $\delta>0$ and those on the line $\frac1{21}(\sqrt3-12\delta)>0$. So $M$ does not have the half-plane property.
+
+For the strong Rayleigh property let $i,j$ be two points on the line, give the other six the value $-\frac47$ and the nine free points the value $1$. In \eqref{eq:abcd} we then have $D=9$, $B=C=\binom92-6\cdot9\cdot\frac47=\frac{36}7$ and $A=\binom93-6\binom92\cdot\frac47+9\binom62\cdot\frac{16}{49}=\frac{228}{49}$, so $BC-AD=-\frac{108}7<0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:pos}(b)]
+With $g(t)=\max(0,t-m)^2$ on $1,\dots,m+n$ we get $L_{m;n}$ as in (a). Let $s$ be the value on the line and $u$ the value at the free points. Then $P_M=u\,Q(s,u)$ with
+\[Q(s,u)=n\tbinom m2s^2+m\tbinom n2su+\tbinom n3u^2 .\]
+The discriminant of $Q(s,1)$ is
+\[\frac{m^2n^2(n-1)^2}4-\frac{m(m-1)\,n^2(n-1)(n-2)}3=\frac{n^2(n-1)\,m}{12}\,\bigl(12-(m-4)(n-5)\bigr).\]
+If $(m-4)(n-5)>12$, then $n\ge2$ and $Q(s,1)$ has a zero with positive imaginary part, and the argument of (a) applies.
+
+If $(m-4)(n-5)\le12$, all zeros of $Q(s,1)$ are real, and they are $\le0$ because the coefficients are $\ge0$. Suppose $P_M$ vanishes at a point with all variables in the open upper half-plane $H$. $P_M$ is symmetric and of degree at most one in each of the $m$ variables on the line. By the theorem of Grace, Walsh and Szeg\H o \cite[Theorem 2.12]{COSW}, which holds in the convex set $H$ without a condition on the degree, there is $s\in H$ such that $P_M$ still vanishes when these $m$ variables are replaced by $s$. In the same way the free variables can be replaced by one $u\in H$. So $u\,Q(s,u)=0$, that is, $Q(s/u,1)=0$ and $s=-\varrho u$ with $\varrho\ge0$. Then $\im s\le0$, a contradiction.
+\end{proof}
+
+A product of two integers $m-4\ge-1$ and $n-5\ge-4$ exceeds $12$ only if both are positive, and then their sum is at least 8. So the least number of elements in (b) is $m+n=17$, for $(m,n)=(7,10),(8,9),(9,8)$.
+
+\begin{proof}[Proof of Theorem \ref{thm:pos}(c)]
+Take $n=13$ and $g(t)=\max(0,t-5)+\max(0,2t-19)$. This function is convex and affine exactly on the intervals inside $(-\infty,5]$, $[5,\frac{19}2]$ and $[\frac{19}2,\infty)$. So the sets of three columns that are not bases are those inside one of the lines $\{1,\dots,5\}$, $\{5,\dots,9\}$, $\{10,\dots,13\}$: two lines with five points that meet in the point $5$, and a third line with four points. There are $286-10-10-4=262$ bases. This is the matroid $F_{5,5,4;0}$ in the list of transversal matroids of \cite[Section 10.4]{COSW}; the complements of the three lines are a presentation.
+
+Give the point $5$ the value $c$, the eight other points on the first two lines the value $x$ and the points $10,\dots,13$ the value $1$. Counting the bases by the number of points of each kind gives
+\[P_M=c\,(16x^2+32x+6)+48x^3+112x^2+48x=2c\,(8x^2+16x+3)+16x\,(3x^2+7x+3).\]
+At $x=\frac1{10}(-17+\mathrm i)$ we have $8x^2+16x+3=-\frac1{25}(29+28\mathrm i)$ and $3x^2+7x+3=-\frac1{50}(13+16\mathrm i)$. So $P_M$ vanishes for
+\[c=-\frac{4x\,(13+16\mathrm i)}{29+28\mathrm i}=\frac{226+14\mathrm i}{65}.\]
+Both $x$ and $c$ have positive imaginary part, and the other values are $1$. Multiplying all variables by $1+\mathrm i\delta$ with a small $\delta>0$ gives a zero with 13 positive imaginary parts.
+\end{proof}
+
+\section{Lattice path matroids}\label{sec:lattice}
+Theorem \ref{thm:pos}(a) contradicts Theorem 1 of \cite{Tewari}, proved there as Theorem 16, which says that lattice path matroids have the half-plane property, and the remark after Conjecture 34 there that all $L_{m;n}$ have it. The theorem of Alexandersson and Jal \cite[Theorem 4.3]{AJ} contradicts it as well: with the value $t$ on six elements and $1$ on the others their basis generating polynomial is $t^3(t^3+36t^2+225t+400)$, and we checked that the cubic has the discriminant $-602100<0$. We therefore looked for the step of the proof that fails. We are indebted to \cite{Tewari} for the questions of this note, and the point is easy to miss. Tewari informed us that Alexandersson and Jal had already pointed out that the theorem fails, that the problem with principal extensions was already known, and that a corrected arXiv version is planned. This section refers to the first version, of February 2024.
+
+\paragraph{The step.} The proof is by induction on the number of elements. In the last case a matroid $M$ with the property is extended by an element $x$ to a principal extension $M+_Fx$. For fixed numbers $\lambda_y\ge0$, $y\in F$, the polynomial $P_M+x\sum_{y\in F}\lambda_y\,\partial_yP_M$ has the half-plane property if $P_M$ has it \cite[Proposition 4.11]{COSW}. It is the basis generating polynomial of $M+_Fx$ if
+\begin{equation}\label{eq:nice}
+\sum_{y\in F:\ B\cup\{y\}\text{ is a basis of }M}\lambda_y=1\qquad\text{for every basis $B$ of the principal truncation of $M$ on $F$}.
+\end{equation}
+Then the extension is called nice. One vector $\lambda$ has to serve for all $B$. The proof takes the set $S$ of the $y\in F$ for which $B\cup\{y\}$ is a basis and puts $\lambda_y=1/|S|$ on it. If $S$ belongs to a single $B$, then this $\lambda$ depends on $B$; if $S$ is the union over all $B$, as in \cite[Example 17]{Tewari}, then the sum in \eqref{eq:nice} need not be $1$.
+
+\paragraph{Two instances.} In \cite[Example 17]{Tewari}, with $F=\{1,\dots,6\}$ and $\lambda_y=\frac16$ for all $y$, the sum in \eqref{eq:nice} is $\frac13$ for $B=\{1,2\}$, where $y\in\{5,6\}$, and $\frac23$ for $B=\{1,5\}$, where $y\in\{2,3,4,6\}$. The truncation has 15 bases, all pairs; nine of them are printed there, these two included. The 15 equations \eqref{eq:nice} have a unique solution, $\lambda=(\frac13,\frac13,\frac13,-\frac16,\frac12,\frac12)$, and it is not nonnegative. This is \cite[Example 4.4]{COSW}: the extension is the matroid $Q_7$, which is not a nice extension but still has the half-plane property.
+
+The second instance shows that not only the argument but the induction step fails. By Theorem \ref{thm:pos}(b), $L_{8;8}$ has the half-plane property and its free extension $L_{8;9}$ does not (see also \cite[Table 1]{GW}). Here is a direct proof that the free extension of $L_{m;n}$ is not nice for $m,n\ge3$. Now $F$ is the whole ground set and the bases of the truncation are all pairs. Let $\Lambda$ be the sum of all $\lambda_y$. For a pair with at least one free point, \eqref{eq:nice} says $\Lambda-\lambda_y-\lambda_z=1$. Applied to the pairs of free points (there are at least three such points) it shows that all free points have the same $\lambda_y=\alpha$, and then, applied to the mixed pairs, that $\lambda_y=\alpha$ on the line too. A pair on the line gives $n\alpha=1$. So $1=\Lambda-2\alpha=(m+n-2)/n$ and $m=2$, a contradiction. That principal extensions which are not nice can lose the half-plane property was shown in \cite[Example 4.2]{COSW}.
+
+\section{The proof in Lean}\label{sec:lean}
+The two main examples are also verified in Lean 4 with its library Mathlib (version 4.36.0 of both), in the folder \prog{lean}. The proofs have no unproved step and use only the standard axioms \prog{propext}, \prog{Classical.choice} and \prog{Quot.sound}.
+
+\paragraph{What is proved there.} The negations of four statements about all matroids on $\{0,\dots,n-1\}$ and all $n$: bicircular matroids are Rayleigh; bicircular matroids have the half-plane property; positroids of rank three have the half-plane property; positroids of rank three are strongly Rayleigh. The witnesses are $B(G_3)$, with the numbers $432,144,423,144$, and the matroid of Theorem \ref{thm:pos}(a), with other explicit zeros than here. Lean also proves that the independent sets of a bicircular matroid satisfy the axioms of a matroid.
+
+\paragraph{What is not.} The formulas for general $m$ and Proposition \ref{prop:count}, Theorem \ref{thm:bic}(b), Theorem \ref{thm:pos}(b) and (c), Lemma \ref{lem:hpp} (both properties are disproved directly), the statement that $L_{8;9}$ is a lattice path matroid, and Section \ref{sec:lattice}.
+
+\paragraph{What the reader must trust.} That about ninety lines of definitions (graph, cycle, component, bicircular matroid, positroid, basis generating polynomial and the three properties) say what they should. The file \prog{README.md} of the folder shows them.
+
+\section{Status, checks, credit and use of AI}\label{sec:status}
+\paragraph{Status.} No human expert has refereed the proofs or this text. A separate AI agent checked the arguments from working notes, with programs of its own, and found the examples correct; the proofs are arranged differently here. Another one compared the statements in Lean with the questions in \cite{Tewari} and \cite{TewariP}. A third one, which had not taken part in the writing, read this text, went through every proof, recomputed the numbers with a program of its own and compared the citations with the sources; it corrected details of the wording. A fourth one did the same again after the credit to Sokal had been added. The credit to Gao and Wagner was added after that; a fifth one checked the passages changed since then against the sources. All of them are instances of Claude.
+
+\paragraph{The programs.} They are in the folder \prog{checks}; \prog{python run\_all.py} runs all of them in a few seconds, in exact arithmetic. \prog{bicircular.py} compares Proposition \ref{prop:count} with an enumeration of all bases for 81 graphs with random weights, checks the identities, counts the bases of each example in Section \ref{sec:bic} without the formulas, and evaluates the zero in Remark 1. \prog{positroid.py} computes all minors, bases, polynomials and zeros of Section \ref{sec:pos}. \prog{extension.py} checks Section \ref{sec:lattice}. The proofs do not depend on the programs.
+
+\paragraph{Credit.} The questions are Tewari's; we thank A.~K.~Tewari for the reply reported in Section \ref{sec:lattice}. The failure of the half-plane property for transversal matroids of rank three was announced by Sokal \cite{Sokal}, and the criterion in Theorem \ref{thm:pos}(b) was first proved, by the same method, in Sokal's unpublished manuscript \cite{SokalM}, and first made public by Gao and Wagner \cite{GW}. We thank Alan Sokal for sending us the manuscript and for the permission to cite it. The first example without the property that was recognised as a lattice path matroid, hence as a positroid, is due to Alexandersson and Jal \cite{AJ}. The families $L_{m;n}$ and $F_{n_1,n_2,n_3;n'}$, the notion of a nice extension and the way to use the theorem of Grace, Walsh and Szeg\H o are from \cite{COSW}. Lemma \ref{lem:hpp} is due to Choe and Wagner \cite{CW}.
+
+\paragraph{Use of AI.} The examples, the proofs, the programs, the Lean files and this text were produced with Anthropic's Claude Opus 5.6, directed by the author, and checked by separate AI agents and, for the two main examples, by Lean.
+
+\paragraph{Licence.} Text: CC BY 4.0. Programs and Lean files: Apache 2.0.
+
+\begin{thebibliography}{10}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\footnotesize
+\bibitem{AJ} P.~Alexandersson, A.~Jal, Rook matroids and log-concavity of $P$-Eulerian polynomials, \href{https://arxiv.org/abs/2410.00127}{arXiv:2410.00127}, 2024; read in the version of 2026-06-30.
+\bibitem{COSW} Y.-B.~Choe, J.~G.~Oxley, A.~D.~Sokal, D.~G.~Wagner, Homogeneous multivariate polynomials with the half-plane property, Adv.\ in Appl.\ Math.\ 32 (2004) 88-187, \href{https://arxiv.org/abs/math/0202034}{arXiv:math/0202034} (numbers of statements from there).
+\bibitem{CW} Y.-B.~Choe, D.~G.~Wagner, Rayleigh matroids, Combin.\ Probab.\ Comput.\ 15 (2006) 765-781, \href{https://arxiv.org/abs/math/0307096}{arXiv:math/0307096} (numbers of statements from there).
+\bibitem{GW} W.~Gao, D.~G.~Wagner, Highly symmetric matroids, the strong Rayleigh property, and sums of squares, \href{https://arxiv.org/abs/1411.7735}{arXiv:1411.7735}, 2014 (marked as a draft in progress).
+\bibitem{HSW} J.~Huh, B.~Schr\"oter, B.~Wang, Correlation bounds for fields and matroids, J.\ Eur.\ Math.\ Soc.\ 24 (2022) 1335-1351, \href{https://arxiv.org/abs/1806.02675}{arXiv:1806.02675} (numbers of statements from there).
+\bibitem{Marcott} C.~Marcott, Positroids have the Rayleigh property, \href{https://arxiv.org/abs/1611.03583}{arXiv:1611.03583}, 2016.
+\bibitem{SW} C.~Semple, D.~Welsh, Negative correlation in graphs and matroids, Combin.\ Probab.\ Comput.\ 17 (2008) 423-435, \href{https://doi.org/10.1017/S0963548307008978}{doi:10.1017/S0963548307008978}.
+\bibitem{Sokal} A.~D.~Sokal, The multivariate Tutte polynomial (alias Potts model) for graphs and matroids, in: Surveys in Combinatorics 2005, 173-226, \href{https://arxiv.org/abs/math/0503607}{arXiv:math/0503607} (numbers from there).
+\bibitem{SF} Positive correlation in positroids, page of the web site \href{https://www.symmetricfunctions.com/positroidRayleighProof.htm}{symmetricfunctions.com} of P.~Alexandersson, read on 2026-12-28.
+\bibitem{SokalM} A.~D.~Sokal, More on the half-plane property for matroids, unpublished manuscript, 2005; cited with the author's permission.
+\bibitem{TewariP} A.~K.~Tewari, Positroids, Dressian and stable polynomials, \href{https://arxiv.org/abs/2309.17091}{arXiv:2309.17091}, 2023.
+\bibitem{Tewari} A.~K.~Tewari, Transversal matroids and the half plane property, \href{https://arxiv.org/abs/2402.06302}{arXiv:2402.06302}, 2024.
+\bibitem{Wagner} D.~G.~Wagner, Rank-three matroids are Rayleigh, Electron.\ J.\ Combin.\ 12 (2005), Note 8.
+\end{thebibliography}
+\end{document}
